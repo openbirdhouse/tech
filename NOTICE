@@ -1,0 +1,23 @@
+Third-party notices
+
+This repository combines original work by Artemiy Davydov with material under other licenses.
+
+Unless a subdirectory or crate explicitly states otherwise, original Rust code contributed here is licensed under the MIT License (see `LICENSE`).
+
+Espressif esp32-camera (Apache License 2.0)
+
+Portions of `crates/esp32-camera-rs` derive from https://github.com/espressif/esp32-camera. Upstream file references are kept in source comments. Full license text: `LICENSE-APACHE-2.0.txt`.
+
+TinyGSM (GNU Lesser General Public License v3)
+
+`crates/esp32-gsm-rs` ports modem flows from https://github.com/vshymanskyy/TinyGSM (LGPL-3.0). That crate is licensed under LGPL-3.0. Full license text: `LICENSE-LGPL-3.0.txt`.
+
+If you distribute a firmware binary that statically links `esp32-gsm-rs`, the LGPL applies to that library portion (including requirements around modification and relinking where applicable).
+
+OpenMV / sensor register tables
+
+Upstream `esp32-camera` carries sensor register data whose provenance includes OpenMV-licensed contributions in Espressif’s tree. Treat those blobs as governed by the same upstream licensing chain documented in https://github.com/espressif/esp32-camera.
+
+Rust dependencies
+
+Crates.io dependencies declare their own SPDX licenses; inspect `Cargo.lock` or run `cargo license` for the full dependency graph.

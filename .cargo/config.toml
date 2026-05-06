@@ -1,0 +1,19 @@
+[env]
+RUST_LOG = "info"
+
+[build]
+target = "xtensa-esp32-none-elf"
+rustflags = [
+    "-C",
+    "force-frame-pointers",
+    "-C",
+    "link-arg=-Tlinkall.x",
+]
+
+[target.'cfg(target_arch = "xtensa")']
+runner = "espflash flash --monitor --baud 921600"
+
+[unstable]
+# Firmware is `#![no_std]`; only core + alloc are built from source for `xtensa-esp32-none-elf`.
+# Including `std` in build-std asks rustc to compile host-style libstd for Xtensa and often fails (`cfg_select` in std sys/).
+build-std = ["core", "alloc"]

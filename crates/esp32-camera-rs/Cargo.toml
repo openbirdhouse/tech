@@ -1,0 +1,23 @@
+[package]
+name = "esp32-camera-rs"
+version = "0.1.0"
+edition = "2024"
+authors = ["Artemiy Davydov <hi@fax1ty.dev>"]
+description = "OV2640 SCCB + portable DMA/cam_hal logic from esp32-camera for ESP32 (esp-hal). I²S ISR wiring is firmware-side."
+license = "MIT"
+readme = "README.md"
+
+[lib]
+# no_std embedded lib: default lib test harness expects `std` + `test` crate.
+test = false
+
+[dependencies]
+embedded-hal = "1.0"
+esp-hal = { version = "1.1", default-features = false, features = [
+    "esp32",
+    "unstable",
+] }
+
+[features]
+default = ["esp32"]
+esp32 = []

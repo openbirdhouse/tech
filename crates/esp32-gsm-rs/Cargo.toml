@@ -1,0 +1,24 @@
+[package]
+name = "esp32-gsm-rs"
+version = "0.1.0"
+edition = "2024"
+authors = ["Artemiy Davydov <hi@fax1ty.dev>"]
+description = "SIM800L modem driver and embassy-net-ppp glue for ESP32"
+license = "LGPL-3.0"
+readme = "README.md"
+
+[lib]
+# no_std embedded lib: default lib test harness expects `std` + `test` crate.
+test = false
+
+[dependencies]
+embassy-net = { version = "0.9.1", default-features = false, features = [
+    "dhcpv4",
+    "medium-ip",
+    "proto-ipv4",
+    "tcp",
+] }
+embassy-net-ppp = { version = "0.3.0", default-features = false }
+embedded-io-async = "0.7.0"
+heapless = "0.9.3"
+log = "0.4.29"

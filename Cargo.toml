@@ -1,0 +1,19 @@
+# Rust workspace (monorepo layout). Firmware binary: `crates/openbirdhouse`.
+# Build + flash from repo root: `cargo run --release` (see `.cargo/config.toml`).
+
+[workspace]
+members = ["crates/openbirdhouse", "crates/esp32-camera-rs", "crates/esp32-gsm-rs"]
+default-members = ["crates/openbirdhouse"]
+resolver = "2"
+
+[profile.dev]
+opt-level = "s"
+
+[profile.release]
+opt-level = "s"
+debug = 2
+debug-assertions = false
+incremental = false
+lto = true
+codegen-units = 1
+overflow-checks = false

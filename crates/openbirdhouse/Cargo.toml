@@ -1,0 +1,81 @@
+[package]
+name = "openbirdhouse"
+version = "0.0.1"
+edition = "2024"
+authors = ["Artemiy Davydov <hi@fax1ty.dev>"]
+license = "MIT"
+build = "build.rs"
+
+[features]
+default = []
+# Enables Wi‑Fi STA + DHCP, `picoserve` HTTP `/logs` and `/photo` (engineering bring-up).
+indoor-test = [
+    "dep:embassy-net",
+    "dep:esp-radio",
+    "dep:picoserve",
+    "esp-rtos/esp-radio",
+]
+
+# Firmware binary is `#![no_std]`; the implicit `bin` test target pulls in the
+# `test` crate (std-only). Disable so `cargo test` / rust-analyzer test builds succeed.
+[[bin]]
+name = "openbirdhouse"
+path = "src/main.rs"
+test = false
+bench = false
+
+[dependencies]
+critical-section = "1.2.0"
+embedded-hal = "1.0.0"
+embedded-io-async = "0.7.0"
+esp-alloc = { version = "0.10.0", features = ["internal-heap-stats"] }
+esp-backtrace = { version = "0.19", default-features = false, features = [
+    "colors",
+    "esp32",
+    "panic-handler",
+    "println",
+] }
+esp-bootloader-esp-idf = { version = "0.5.0", features = ["esp32"] }
+esp-hal = { version = "1.1.0", default-features = false, features = [
+    "esp32",
+    "rt",
+    "unstable",
+] }
+esp32 = { version = "0.40.2", default-features = false }
+esp-println = { version = "0.17.0", default-features = false, features = [
+    "colors",
+    "critical-section",
+    "esp32",
+    "log-04",
+    "uart",
+] }
+esp-rtos = { version = "0.3.0", default-features = false, features = ["embassy", "esp32"] }
+esp32-camera-rs = { path = "../esp32-camera-rs" }
+log = "0.4.29"
+serde = { version = "1.0.219", default-features = false, features = ["derive", "alloc"] }
+
+embassy-executor = { version = "0.10.0", default-features = false, features = [
+    "executor-thread",
+] }
+embassy-time = { version = "0.5.1", default-features = false, features = [
+    "tick-hz-1_000_000",
+] }
+esp-radio = { version = "0.18.0", optional = true, default-features = false, features = ["esp32", "wifi", "log-04"] }
+embassy-net = { version = "0.9.1", optional = true, default-features = false, features = [
+    "dhcpv4",
+    "medium-ethernet",
+    "proto-ipv4",
+    "tcp",
+] }
+static_cell = "2.1.1"
+heapless = "0.9.3"
+picoserve = { version = "0.18.0", optional = true, default-features = false, features = [
+    "embassy",
+    "alloc",
+    "log",
+] }
+esp32-gsm-rs = { path = "../esp32-gsm-rs" }
+embassy-sync = { version = "0.8.0", default-features = false }
+
+[build-dependencies]
+dotenvy = "0.15.7"
